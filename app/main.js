@@ -3,7 +3,7 @@
 // deleting transactions, editing budget limits, marking bills paid, contributing to goals,
 // filtering the transaction list and exporting a CSV of the visible month.
 //
-// Routes:  #/  #/budget  #/transactions  #/bills  #/goals  #/insights
+// Routes:  #/  #/budget  #/transactions  #/bills  #/goals  #/debt  #/forecast  #/insights
 // window.__shotReady flips true once a page has rendered, so screenshot tooling knows when
 // the page is on screen.
 
@@ -32,6 +32,7 @@ const monthLabel = (v) => {
   return new Date(y, m - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 };
 let filter = { cat: 'all', q: '' };
+let debtExtra = 150; // Debt Lab slider state (USD/month on top of the minimums)
 
 function sideSummary() {
   const t = V.totals(state, ym);
@@ -45,7 +46,7 @@ function sideSummary() {
 function render() {
   window.__shotReady = false;
   const route = (location.hash.replace(/^#\/?/, '') || '').split('?')[0];
-  const page = ['budget', 'transactions', 'bills', 'goals', 'insights'].includes(route) ? route : 'dashboard';
+  const page = ['budget', 'transactions', 'bills', 'goals', 'insights', 'debt', 'forecast'].includes(route) ? route : 'dashboard';
   document.querySelectorAll('#nav a').forEach((a) => a.classList.toggle('active', a.dataset.nav === page));
   document.title = (page === 'dashboard' ? 'HomeLedger — Household Budget'
     : `${page[0].toUpperCase() + page.slice(1)} · HomeLedger`);
@@ -54,6 +55,8 @@ function render() {
   if (page === 'transactions') app.innerHTML = V.transactions(state, ym, filter);
   if (page === 'bills') app.innerHTML = V.bills(state, ym);
   if (page === 'goals') app.innerHTML = V.goals(state);
+  if (page === 'debt') app.innerHTML = V.debtLab(state, debtExtra);
+  if (page === 'forecast') app.innerHTML = V.forecast(state);
   if (page === 'insights') app.innerHTML = V.insights(state, ym);
   sideSummary();
   window.scrollTo(0, 0);
@@ -121,8 +124,17 @@ document.addEventListener('change', (e) => {
     return;
   }
   if (e.target.id === 'filter-cat') { filter.cat = e.target.value; render(); }
+  if (e.target.id === 'debt-extra') { debtExtra = Number(e.target.value) || 0; render(); }
 });
 document.addEventListener('input', (e) => {
+  if (e.target.id === 'debt-extra') {
+    // Live label while dragging; the full recalculation renders on release ('change').
+    debtExtra = Number(e.target.value) || 0;
+    const label = document.getElementById('debt-extra-label');
+    if (label) label.textContent = V.money(debtExtra) + ' / month';
+    const readout = document.getElementById('debt-extra-readout');
+    if (readout) readout.textContent = V.money(debtExtra);
+  }
   if (e.target.id === 'filter-q') {
     filter.q = e.target.value;
     const pos = e.target.selectionStart;

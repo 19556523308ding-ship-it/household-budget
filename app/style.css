@@ -205,3 +205,38 @@ dialog::backdrop { background: rgba(34, 48, 42, .45); }
   .split-row { grid-template-columns: 64px 1fr 46px; }
   .split-row small { display: none; }
 }
+
+/* --- v2 additions: health strip, Debt Lab, Forecast --- */
+.health { display: grid; grid-template-columns: 170px 1fr; gap: .4rem 1.4rem; margin-bottom: 1rem; align-items: center; }
+.health-score span { color: var(--muted); font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; display: block; }
+.health-score strong { font-size: 2.2rem; color: var(--green-dark); line-height: 1.05; }
+.health-score strong small { font-size: 1rem; color: var(--muted); }
+.health-score em { display: block; font-style: normal; font-weight: 700; color: var(--green); }
+.health-parts { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem 1.2rem; }
+.health-part { display: grid; grid-template-columns: 108px 1fr 30px; gap: .55rem; align-items: center; font-size: .88rem; }
+.health-part .bar { margin: 0; }
+.health-note { grid-column: 1 / -1; margin: .35rem 0 0; background: #f3efe2; border-left: 4px solid #e9b44c; padding: .6rem .9rem; border-radius: 0 10px 10px 0; }
+
+.debt-table th { text-align: left; color: var(--muted); font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; padding: .3rem; border-bottom: 1px solid var(--line); }
+.debt-table td .bar { min-width: 90px; }
+.extra-row { display: flex; gap: 1rem; align-items: center; }
+.extra-row input[type="range"] { flex: 1; accent-color: var(--green); height: 28px; }
+.extra-row strong { font-size: 1.15rem; white-space: nowrap; }
+.strategy .strat-nums { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem .9rem; margin-bottom: .6rem; }
+.strategy .strat-nums span { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; display: block; }
+.strategy .strat-nums strong { font-size: 1.25rem; }
+.strategy.avalanche { border-color: var(--green); border-width: 2px; }
+
+.warn-panel { border-color: #e5c07a; background: #fffaf0; }
+.fc-chart { display: flex; gap: 3px; align-items: end; height: 158px; padding-top: .4rem; }
+.fc-col { flex: 1; min-width: 0; text-align: center; display: flex; flex-direction: column; justify-content: end; height: 100%; }
+.fc-col .cb { width: 100%; border-radius: 3px 3px 0 0; }
+.cb.fc { background: #7ba889; }
+.cb.low { background: var(--red); }
+.fc-col small { color: var(--muted); font-size: .72rem; height: 1em; }
+
+@media (max-width: 900px) {
+  .health { grid-template-columns: 1fr; }
+  .health-parts { grid-template-columns: 1fr; }
+  .strategy .strat-nums { grid-template-columns: 1fr 1fr; }
+}

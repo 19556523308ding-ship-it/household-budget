@@ -89,6 +89,18 @@ export function seedState() {
   };
 }
 
+// The household's debts (balances at the end of November 2026). These sit outside the
+// monthly transaction ledger — November's $5,195 in / $4,198.22 out already happened; the
+// Debt Lab works out how to clear what is still owed from December onward.
+// apr: annual percentage rate. min: the minimum monthly payment in USD.
+export const DEBTS = [
+  { id: 'd1', name: 'Store card — HomeMart', type: 'Credit card', balance: 1150, apr: 29.99, min: 35 },
+  { id: 'd2', name: 'Consolidation loan — Northbank', type: 'Loan', balance: 1600, apr: 8.90, min: 64 },
+  { id: 'd3', name: 'Visa — everyday card', type: 'Credit card', balance: 2840, apr: 24.99, min: 71 },
+  { id: 'd4', name: 'Airline card — the coast trip', type: 'Credit card', balance: 4200, apr: 22.99, min: 105 },
+  { id: 'd5', name: 'Car loan — the wagon', type: 'Loan', balance: 9200, apr: 6.90, min: 286 },
+];
+
 // Six months of totals for the Insights comparison chart (Jun–Nov 2026, USD).
 export const HISTORY = [
   { month: 'Jun', income: 5110, spent: 4380 },
